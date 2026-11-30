@@ -1,88 +1,44 @@
-🏦 Bank Customer Churn Prediction
-This project uses machine learning to predict customer churn in a bank. By analyzing customer data, the model determines which clients are likely to leave the bank, helping financial institutions reduce churn and retain valuable customers.
+# Bank Customer Churn Prediction
 
-📌 Project Overview
-Churn prediction is a crucial task in the banking industry, as acquiring new customers is significantly more costly than retaining existing ones. This project leverages supervised machine learning techniques to:
+This project uses machine learning to predict which bank customers are likely to leave (churn), using the public Churn_Modelling dataset (10,000 customers, 14 columns; 2,037 churned).
 
-Understand customer behaviors
+## Pipeline
 
-Identify patterns leading to churn
+- Dropped ID columns (RowNumber, CustomerId, Surname); no missing values found.
+- 
+- One-hot encoded Geography and Gender.
+- 
+- Balanced the classes with SMOTE (7,963 samples per class).
+- 
+- Split 80/20 (random_state=42) and scaled features with StandardScaler.
 
-Predict whether a customer is likely to leave the bank
+## Models compared (test set)
 
-🧠 Machine Learning Models Used
-Logistic Regression
+| Model | Accuracy | Precision |
 
-Random Forest Classifier
+|---|---|---|
 
-Support Vector Machines (SVM)
+| Logistic Regression | 77.2% | 76.7% |
 
-XGBoost Classifier
+| SVM | 83.9% | 84.4% |
 
-The model performance is evaluated using classification metrics such as Accuracy, Precision, Recall, F1 Score, and ROC AUC.
+| KNN | 81.1% | 80.1% |
 
-📂 Dataset
-The dataset includes information on bank customers such as:
+| Decision Tree | 82.3% | 81.1% |
 
-Geography
+| Random Forest (best) | 87.0% | 86.5% |
 
-Gender
+| Gradient Boosting | 83.9% | 83.6% |
 
-Age
+## Limitations
 
-Tenure
+SMOTE was applied before the train/test split, so test scores are probably optimistic. Only accuracy and precision (plus recall/F1 for logistic
+regression) were computed. A better version would split first, rebalance only the training data, and use cross-validation.
 
-Balance
+## Deployment
 
-Number of Products
+The Random Forest model is served through a Flask API (`app.py`) with Swagger docs (`/apidocs`) and input validation. `test_api.py` tests the endpoint.
 
-Credit Score
+## Dataset
 
-Estimated Salary
-
-Exited (target: 1 if the customer left, 0 otherwise)
-
-Dataset Source: https://www.kaggle.com/code/nasirislamsujan/bank-customer-churn-prediction/input
-
-📊 Exploratory Data Analysis (EDA)
-Checked for missing values and outliers
-
-Explored correlation between features
-
-Visualized churn distribution based on key attributes like age, balance, geography, and number of products
-
-🛠️ Preprocessing
-Label Encoding & One-Hot Encoding
-
-Feature Scaling using StandardScaler
-
-Data Splitting (Train-Test)
-
-Feature Selection for performance improvement
-
-✅ Evaluation Metrics
-Each model's performance is measured using:
-
-Confusion Matrix
-
-Accuracy Score
-
-ROC Curve
-
-Classification Report (Precision, Recall, F1)
-
-🔍 Key Findings
-Customers with high balance and low product usage were more likely to churn
-
-Age and geography significantly impacted churn
-
-The Random Forest and XGBoost classifiers showed the best performance
-
-📈 Results
-The best model (XGBoost Classifier) achieved:
-
-Accuracy: ~86%
-
-ROC AUC: ~84%
-
-Strong precision-recall balance
+https://www.kaggle.com/code/nasirislamsujan/bank-customer-churn-prediction/input 
